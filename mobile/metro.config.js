@@ -1,10 +1,5 @@
-// Monorepo set-up: lets the app import the shared tokens and API client from ../shared.
+// Monorepo set-up: Expo SDK 52's default Metro config detects the npm workspace and
+// already watches the repository root, so the app can import ../shared (@texeye/shared).
 const { getDefaultConfig } = require('expo/metro-config');
-const path = require('path');
 
-const projectRoot = __dirname;
-const workspaceRoot = path.resolve(projectRoot, '..');
-const config = getDefaultConfig(projectRoot);
-config.watchFolders = [workspaceRoot];
-config.resolver.nodeModulesPaths = [path.resolve(projectRoot, 'node_modules'), path.resolve(workspaceRoot, 'node_modules')];
-module.exports = config;
+module.exports = getDefaultConfig(__dirname);

@@ -18,6 +18,22 @@ Android SDK could not be installed there. The table records exactly what was exe
 | R8 | Real QR print → phone scan → prepare → cancel | needs the server, a printer and an Android phone | **No** | Must be run by the team: see §4 (test M-09 to M-14) |
 | R9 | Android build (`expo run:android` / EAS APK) | needs Android SDK or Expo account | **No** | Must be run by the team |
 
+### Executed on the team laptop (Windows 11, 2026-12-07)
+
+| # | Check | Result |
+|---|---|---|
+| L1 | `pytest tests/unit tests/integration` on SQLite (Python 3.11.9, FastAPI 0.165, SQLAlchemy 2.0.59, psycopg 3.3.9) | **79 passed** (`test-results/pytest_2026-12-07_sqlite_local.txt`) |
+| L2 | Same suite with integration tests on **PostgreSQL 16.16** (`texeye_test`) | **79 passed** (`test-results/pytest_2026-12-07_postgresql_local.txt`). First run: 2 failed (`FOR UPDATE cannot be applied to the nullable side of an outer join`), fixed in `inspection_records/service.py` and `machine_hardware/service.py`, then all passed |
+| L3 | `npm run typecheck` (web + mobile) with the real library types | 0 errors |
+| L4 | `npm run build -w web` | built |
+| L5 | `expo-doctor` (mobile) | 18/18 checks after aligning `react-native` to 0.76.9 and using Expo's default monorepo Metro config |
+| L6 | Manual web run against the live back-end and PostgreSQL: M-01, M-02, M-03, M-04, M-07, M-08, M-09 (on screen), M-17 (confidence 1.2), M-18, M-19, M-21, M-24; light/dark toggle on User Management (M-22 only partly); role guard (Inventory Manager opening User Management → "Access restricted"); sign out then protected URL → sign-in | all as expected. Found and fixed: roll code used the UTC date (rolls registered after midnight local time got the previous day), and the on-screen QR label wrapped the roll code |
+| L7 | The phone's API calls (bearer token) against the server's **Wi-Fi address**: sign-in as Floor Operator, machines with devices "Not connected", scan check with a lower-case code, foreign QR (422), unregistered code (404), prepare → Ready (201), second roll on the busy machine (409), cancel → Cancelled, machine free, token rejected after sign-out (401) | all as expected |
+| L8 | `Start_TexEye_AI` / `Stop_TexEye_AI`: full stop, start, then the signed-in session, users, rolls and rule versions still present | passed |
+
+Not executed: M-05, M-06, M-23, and everything that needs the physical phone and camera
+(M-10 to M-16, M-20 on the phone).
+
 Nothing in R2, R8 or R9 is claimed as passed. Record your own results in the empty columns of §4
 and keep the pytest output under `docs/test-results/`.
 

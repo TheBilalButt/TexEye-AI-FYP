@@ -29,7 +29,47 @@ Android app for the Floor Operator.
 Everything else (hardware, AI inference, grading, fabric map, reports, statistics, notifications,
 storage and scrap) is listed in [`docs/SEMESTER_8_BACKLOG.md`](docs/SEMESTER_8_BACKLOG.md).
 
-## Quick start (development)
+## Running it on this Windows laptop (already set up)
+
+Everything is installed and configured. Double-click:
+
+| File | What it does |
+|---|---|
+| `Start_TexEye_AI.bat` | Starts the database, applies any new migrations, starts the back-end and the web app, waits until each is ready, then opens http://localhost:5173. Shows a clear error and the log file name if a step fails. |
+| `Stop_TexEye_AI.bat` | Stops the web app, the back-end and the database. Data is kept. |
+| `Start_Mobile_App.bat` | Starts the database and back-end for the phone, prints the server address for the app, and installs the APK on a USB-connected phone (USB debugging on) if `build\TexEye_AI_FloorOperator.apk` exists. |
+
+* **Accounts:** `DEV_ACCOUNTS.local.txt` (local only, not in git). `admin` (Administrator),
+  `inventory1`, `inspector1`, `manager1` (web) and `operator1` (Floor Operator, phone only).
+  Change the passwords in the app before showing the system to others.
+* **Phone:** on the same Wi-Fi, enter `http://<laptop IP>:8000` under **Server** on the sign-in screen
+  (the start script prints the address). The first time, Windows may ask whether Python may accept
+  connections on private networks: allow it on **Private** networks only, or the phone cannot connect.
+* **Logs:** `logs\backend.err.log`, `logs\web.err.log`, `logs\postgresql.log`.
+
+### Where things are installed (no administrator rights were needed)
+
+| Component | Location |
+|---|---|
+| Node.js 22 LTS, PostgreSQL 16, Java 17, Android SDK | `%LOCALAPPDATA%\TexEyeTools\` (Node and PostgreSQL `bin` added to the user PATH) |
+| Database files | `%LOCALAPPDATA%\TexEyeTools\pgdata` (PostgreSQL on `localhost:5432` only; databases `texeye` and `texeye_test`, owner `texeye`) |
+| Database passwords | `backend\.env` (app user) and `%LOCALAPPDATA%\TexEyeTools\secrets\` (superuser) |
+| Python environment | `backend\.venv` (Python 3.11) |
+
+PostgreSQL runs as a normal user process started by `Start_TexEye_AI.bat`, not as a Windows service,
+so it is not running after a reboot until you start TexEye AI again.
+
+### Running the tests
+
+```powershell
+cd backend
+.\.venv\Scripts\python.exe -m pytest tests/unit tests/integration          # SQLite temp database
+$env:TEXEYE_TEST_DATABASE_URL = (Select-String '^TEXEYE_TEST_DATABASE_URL_LOCAL=' .env).Line.Split('=',2)[1]
+.\.venv\Scripts\python.exe -m pytest tests/integration                     # real PostgreSQL (texeye_test)
+cd ..; npm run typecheck                                                   # web + mobile TypeScript
+```
+
+## Quick start (development, any machine)
 
 Full instructions: [`docs/SETUP.md`](docs/SETUP.md).
 

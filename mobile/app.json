@@ -19,7 +19,7 @@
       ["expo-build-properties", { "android": { "usesCleartextTraffic": true } }]
     ],
     "extra": {
-      "apiUrl": "http://192.168.1.10:8000"
+      "apiUrl": "http://192.168.18.12:8000"
     }
   }
 }
