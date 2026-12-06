@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.expo/
+android/
+ios/
+*.apk
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+ai/data/raw/
+ai/data/splits/
+ai/reports/

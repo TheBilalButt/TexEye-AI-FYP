@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "TexEye AI",
+    "slug": "texeye-ai",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#1A1D21",
+    "splash": { "backgroundColor": "#1A1D21", "resizeMode": "contain" },
+    "android": {
+      "package": "pk.texeye.floor",
+      "permissions": ["android.permission.CAMERA"],
+      "adaptiveIcon": { "backgroundColor": "#2E3136" }
+    },
+    "plugins": [
+      ["expo-camera", { "cameraPermission": "TexEye AI uses the camera to scan the QR label of fabric rolls." , "recordAudioAndroid": false }],
+      "expo-secure-store",
+      "expo-font",
+      ["expo-build-properties", { "android": { "usesCleartextTraffic": true } }]
+    ],
+    "extra": {
+      "apiUrl": "http://192.168.1.10:8000"
+    }
+  }
+}
