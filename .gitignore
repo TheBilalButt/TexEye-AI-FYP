@@ -16,3 +16,4 @@ build/
 DEV_ACCOUNTS.local.txt
 .venv/
 backend/.venv/
+*.tsbuildinfo
