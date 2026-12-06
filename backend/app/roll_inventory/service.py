@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import io
+from datetime import datetime
 
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
@@ -69,7 +70,9 @@ def get_roll(db: Session, roll_code: str) -> FabricRoll:
 def register_roll(db: Session, data: RollRegisterIn, by: User) -> FabricRoll:
     """Creates the FabricRoll (status Registered, unique roll code) and its Registration
     history entry in ONE transaction: either both are saved or neither is."""
-    today = utcnow().date()
+    # The date in the roll code is the mill's calendar day (the server's local time zone),
+    # not the UTC day: a roll registered at 01:00 local time must not carry yesterday's date.
+    today = datetime.now().astimezone().date()
     for _ in range(MAX_CODE_ATTEMPTS):
         codes = list(db.execute(select(FabricRoll.roll_code)
                                 .where(FabricRoll.roll_code.like(roll_code_prefix(today) + "%"))).scalars())

@@ -12,6 +12,8 @@ from .conftest import PW, mobile_token, role_id, web
 def test_valid_and_invalid_sign_in(client):
     ok = client.post("/api/auth/sign-in", json={"username": "admin", "password": PW, "client": "web"})
     assert ok.status_code == 200 and ok.json()["data"]["user"]["role_name"] == "Administrator"
+    # The session cookie is now set, so (like the real web client) send the CSRF header on later writes.
+    client.headers["X-TexEye-Client"] = "web"
     bad_pw = client.post("/api/auth/sign-in", json={"username": "admin", "password": "nope", "client": "web"})
     no_user = client.post("/api/auth/sign-in", json={"username": "ghost", "password": PW, "client": "web"})
     assert bad_pw.status_code == no_user.status_code == 401

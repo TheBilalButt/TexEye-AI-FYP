@@ -27,7 +27,7 @@ def list_machines(db: Session) -> list[Machine]:
 def get_machine(db: Session, machine_id: int, *, for_update: bool = False) -> Machine:
     q = select(Machine).where(Machine.machine_id == machine_id)
     if for_update:
-        q = q.with_for_update()          # serialises preparation on one machine (PostgreSQL)
+        q = q.with_for_update(of=Machine)  # serialises preparation on one machine (PostgreSQL)
     m = db.execute(q).scalar_one_or_none()
     if m is None:
         raise NotFound("MACHINE_NOT_FOUND", "Inspection machine not found.")

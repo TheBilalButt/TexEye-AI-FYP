@@ -261,16 +261,20 @@ b { font-weight: 600; }
 .version-list button:hover { background: var(--surface-raised); }
 
 /* ------------------------------------------------------------ QR label */
-.qr-label { display: flex; gap: 20px; align-items: center; padding: 16px; border: 1px dashed var(--border); border-radius: var(--r-md); background: var(--label-paper); color: var(--label-ink); }
+.qr-label { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; padding: 16px; border: 1px dashed var(--border); border-radius: var(--r-md); background: var(--label-paper); color: var(--label-ink); }
 .qr-label img { width: 160px; height: 160px; image-rendering: pixelated; flex: none; }
 .qr-brand { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--brand-slate); }
-.qr-code { font-family: var(--mono); font-size: 20px; font-weight: 700; margin: 4px 0 8px; letter-spacing: 0.02em; }
-.qr-meta { display: flex; gap: 14px; font-size: 13px; }
+.qr-code { font-family: var(--mono); font-size: 20px; font-weight: 700; margin: 4px 0 8px; letter-spacing: 0.02em; white-space: nowrap; }
+.qr-meta { display: flex; flex-wrap: wrap; column-gap: 14px; font-size: 13px; }
 .qr-missing { width: 160px; height: 160px; display: grid; place-items: center; text-align: center; font-size: 12px; }
 .print-page { min-height: 100vh; background: var(--bg); padding: 24px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
 .print-bar { display: flex; gap: 16px; align-items: center; color: var(--text-2); }
 .qr-label.print { border: 1px solid var(--brand-muted); width: 100mm; height: 60mm; padding: 4mm; gap: 4mm; border-radius: 0; }
 .qr-label.print img { width: 50mm; height: 50mm; }
+.qr-label.print { flex-wrap: nowrap; }
+.qr-label.print .qr-text { min-width: 0; }
+.qr-label.print .qr-code { font-size: 14px; }
+.qr-label.print .qr-meta { font-size: 11px; column-gap: 8px; }
 @media print {
   @page { size: 100mm 60mm; margin: 0; }
   body, .print-page { background: var(--label-paper) !important; padding: 0; }

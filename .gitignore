@@ -11,3 +11,8 @@ __pycache__/
 ai/data/raw/
 ai/data/splits/
 ai/reports/
+logs/
+build/
+DEV_ACCOUNTS.local.txt
+.venv/
+backend/.venv/

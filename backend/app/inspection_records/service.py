@@ -118,7 +118,9 @@ def cancel(db: Session, inspection_id: int, operator: User) -> Inspection:
     """Inspection.cancel(): Ready -> Cancelled. The record is kept, the roll keeps its status
     and the machine is free again (it no longer has a Ready or Running inspection)."""
     insp = db.execute(select(Inspection).where(Inspection.inspection_id == inspection_id)
-                      .with_for_update()).scalar_one_or_none()
+                      # lock only the inspection row: PostgreSQL rejects FOR UPDATE on the
+                      # nullable side of the eager-loaded outer joins (roll, machine, operator)
+                      .with_for_update(of=Inspection)).scalar_one_or_none()
     if insp is None:
         raise NotFound("INSPECTION_NOT_FOUND", "Inspection not found.")
     if insp.operator_id != operator.user_id:
