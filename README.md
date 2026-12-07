@@ -51,13 +51,26 @@ Everything is installed and configured. Double-click:
 
 | Component | Location |
 |---|---|
-| Node.js 22 LTS, PostgreSQL 16, Java 17, Android SDK | `%LOCALAPPDATA%\TexEyeTools\` (Node and PostgreSQL `bin` added to the user PATH) |
-| Database files | `%LOCALAPPDATA%\TexEyeTools\pgdata` (PostgreSQL on `localhost:5432` only; databases `texeye` and `texeye_test`, owner `texeye`) |
-| Database passwords | `backend\.env` (app user) and `%LOCALAPPDATA%\TexEyeTools\secrets\` (superuser) |
+| Node.js 22 LTS, PostgreSQL 16, Java 17, Android SDK | `C:\Users\User\TexEyeTools\` (Node and PostgreSQL `bin` added to the user PATH) |
+| Database files | `C:\Users\User\TexEyeTools\pgdata` (PostgreSQL on `localhost:5432` only; databases `texeye` and `texeye_test`, owner `texeye`) |
+| Database passwords | `backend\.env` (app user) and `C:\Users\User\TexEyeTools\secrets\` (superuser) |
 | Python environment | `backend\.venv` (Python 3.11) |
 
 PostgreSQL runs as a normal user process started by `Start_TexEye_AI.bat`, not as a Windows service,
 so it is not running after a reboot until you start TexEye AI again.
+
+### Android app (Floor Operator)
+
+* Installable APK: `build\TexEye_AI_FloorOperator.apk` (package `pk.texeye.floor`, Android 7.0+).
+  Copy it to the phone and open it (allow "install unknown apps" when Android asks), or connect the
+  phone by USB with USB debugging on and run `Start_Mobile_App.bat`, which installs it.
+* The app's default server is `http://192.168.18.12:8000` (this laptop's Wi-Fi address when it was built).
+  If the laptop's address changes, enter the new one under **Server** on the sign-in screen.
+* Rebuild after changing the mobile code:
+  `powershell -ExecutionPolicy Bypass -File scripts\build-apk.ps1` (about 15-30 minutes).
+
+Note: the tools live in `C:\Users\User\TexEyeTools`, not under `AppData`, because the Claude
+desktop app's view of `AppData` is private to it, so tools installed there were invisible to the `.bat` files.
 
 ### Running the tests
 

@@ -7,7 +7,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $Root    = Split-Path -Parent $PSScriptRoot
-$Tools   = Join-Path $env:LOCALAPPDATA 'TexEyeTools'
+$Tools   = Join-Path $env:USERPROFILE 'TexEyeTools'
 $PgBin   = Join-Path $Tools 'pgsql\bin'
 $PgData  = Join-Path $Tools 'pgdata'
 $NodeDir = Join-Path $Tools 'node'
