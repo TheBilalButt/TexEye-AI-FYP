@@ -36,3 +36,5 @@ build/
 DEV_ACCOUNTS.local.txt
 backend/.venv/
 *.tsbuildinfo
+DEPLOY_VALUES.local.txt
+web/.vite/
