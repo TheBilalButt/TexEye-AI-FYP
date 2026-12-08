@@ -80,7 +80,31 @@ def create_app() -> FastAPI:
 
     for r in (auth_router, users_router, roll_router, inspection_router, quality_router, reporting_router):
         app.include_router(r)
+    _serve_web(app)
     return app
+
+
+def _serve_web(app: FastAPI) -> None:
+    """When TEXEYE_WEB_DIST points at the built web app (the online deployment), serve it from
+    the same origin as the API so the session cookie works without CORS."""
+    import os
+    from pathlib import Path
+
+    from fastapi.responses import FileResponse
+
+    dist = os.environ.get("TEXEYE_WEB_DIST")
+    if not dist or not (Path(dist) / "index.html").is_file():
+        return
+    root = Path(dist).resolve()
+
+    @app.get("/{path:path}", include_in_schema=False)
+    def web(path: str):
+        if path.startswith("api/"):
+            return JSONResponse(error_body("NOT_FOUND", "Not found."), status_code=404)
+        f = (root / path).resolve()
+        if path and f.is_file() and root in f.parents:
+            return FileResponse(f)
+        return FileResponse(root / "index.html")
 
 
 app = create_app()

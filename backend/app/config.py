@@ -2,7 +2,7 @@
 .env file (see .env.example). No secrets or passwords are written in the code."""
 from functools import lru_cache
 
-from pydantic import Field
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -27,6 +27,15 @@ class Settings(BaseSettings):
     # Quality values are To Be Confirmed with the mill (UC-11). While False the UI labels
     # all defect types, point rules and grade limits as demonstration values.
     quality_values_confirmed: bool = False
+
+    @field_validator("database_url")
+    @classmethod
+    def _use_psycopg3(cls, v: str) -> str:
+        # Hosted Postgres providers hand out postgres:// or postgresql:// URLs; use the psycopg 3 driver.
+        for prefix in ("postgres://", "postgresql://"):
+            if v.startswith(prefix):
+                return "postgresql+psycopg://" + v[len(prefix):]
+        return v
 
     @property
     def cors_origin_list(self) -> list[str]:

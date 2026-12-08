@@ -1,0 +1,17 @@
+**/node_modules
+**/dist
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.env
+**/*.tsbuildinfo
+mobile/android
+mobile/ios
+mobile/.expo
+build
+logs
+ai
+TexEye_AI_Final_UML_Diagrams
+*.pdf
+*.apk
+DEV_ACCOUNTS.local.txt
