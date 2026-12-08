@@ -18,11 +18,21 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "backend"))
 
 # Settings come from Streamlit secrets online, or from the environment / backend/.env locally.
+def _load_secrets(items):
+    for k, v in items:
+        if hasattr(v, "items"):                      # a [section] in secrets.toml
+            _load_secrets(v.items())
+        elif isinstance(v, (str, int, float, bool)):
+            key = k.strip().upper()
+            if key in ("DATABASE_URL", "POSTGRES_URL"):
+                key = "TEXEYE_DATABASE_URL"
+            if key.startswith("TEXEYE_"):
+                os.environ.setdefault(key, str(v).strip())
+
+
 try:
-    for k, v in st.secrets.items():
-        if k.startswith("TEXEYE_") and isinstance(v, (str, int, float, bool)):
-            os.environ.setdefault(k, str(v))
-except Exception:  # no secrets file locally
+    _load_secrets(st.secrets.items())
+except Exception:  # no secrets file locally, or the secrets are not valid TOML
     pass
 os.environ.setdefault("TEXEYE_ENVIRONMENT", "production")
 
@@ -415,6 +425,8 @@ def password_page():
 def main():
     if not os.environ.get("TEXEYE_DATABASE_URL"):
         st.error("The database is not configured. Add TEXEYE_DATABASE_URL to the app's secrets.")
+        st.caption('In Streamlit: Manage app → Settings → Secrets. Paste one line: TEXEYE_DATABASE_URL = "postgresql://…" '
+                   "(with the quotes), then Save.")
         return
     if "token" not in st.session_state:
         sign_in_page()
