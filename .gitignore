@@ -38,3 +38,4 @@ backend/.venv/
 *.tsbuildinfo
 DEPLOY_VALUES.local.txt
 web/.vite/
+.streamlit/secrets.toml
