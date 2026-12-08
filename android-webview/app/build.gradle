@@ -1,0 +1,24 @@
+// TexEye AI Online: a small Android app that opens the hosted TexEye AI (Streamlit) in a full-screen web view.
+plugins { id "com.android.application" }
+
+android {
+    namespace "pk.texeye.online"
+    compileSdk 35
+    defaultConfig {
+        applicationId "pk.texeye.online"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug   // side-loaded APK for the project demo
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

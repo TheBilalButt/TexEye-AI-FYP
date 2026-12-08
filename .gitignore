@@ -39,3 +39,5 @@ backend/.venv/
 DEPLOY_VALUES.local.txt
 web/.vite/
 .streamlit/secrets.toml
+.gradle/
+local.properties
