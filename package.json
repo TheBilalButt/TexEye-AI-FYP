@@ -1,0 +1,10 @@
+{
+  "name": "texeye-ai",
+  "private": true,
+  "workspaces": ["shared", "web", "mobile"],
+  "scripts": {
+    "web": "npm run dev -w web",
+    "mobile": "npm run start -w mobile",
+    "typecheck": "npm run typecheck -w web && npm run typecheck -w mobile"
+  }
+}

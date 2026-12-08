@@ -1,0 +1,64 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/p1/texeye-ai/backend
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.13.5, anyio-4.15.1
+collecting ... collected 51 items / 1 skipped
+
+tests/unit/test_access_control.py::test_hash_is_salted_and_verifies PASSED [  1%]
+tests/unit/test_access_control.py::test_wrong_password_rejected PASSED   [  3%]
+tests/unit/test_access_control.py::test_corrupt_hash_never_verifies PASSED [  5%]
+tests/unit/test_access_control.py::test_password_rules PASSED            [  7%]
+tests/unit/test_access_control.py::test_every_role_has_account_self PASSED [  9%]
+tests/unit/test_access_control.py::test_role_permissions_are_separated PASSED [ 11%]
+tests/unit/test_access_control.py::test_only_floor_operator_uses_mobile PASSED [ 13%]
+tests/unit/test_access_control.py::test_token_digest_is_stable_and_not_token PASSED [ 15%]
+tests/unit/test_access_control.py::test_session_states PASSED            [ 17%]
+tests/unit/test_quality_rules.py::test_valid_rules_pass PASSED           [ 19%]
+tests/unit/test_quality_rules.py::test_touching_ranges_are_not_overlapping PASSED [ 21%]
+tests/unit/test_quality_rules.py::test_overlapping_ranges_rejected PASSED [ 23%]
+tests/unit/test_quality_rules.py::test_same_range_for_different_types_is_fine PASSED [ 25%]
+tests/unit/test_quality_rules.py::test_empty_or_reversed_range_rejected PASSED [ 27%]
+tests/unit/test_quality_rules.py::test_grade_limits_out_of_order_rejected PASSED [ 29%]
+tests/unit/test_quality_rules.py::test_equal_grade_limits_rejected PASSED [ 31%]
+tests/unit/test_quality_rules.py::test_duplicate_grade_rejected PASSED   [ 33%]
+tests/unit/test_quality_rules.py::test_min_confidence_bounds PASSED      [ 35%]
+tests/unit/test_quality_rules.py::test_other_single_values PASSED        [ 37%]
+tests/unit/test_quality_rules.py::test_missing_lists_rejected PASSED     [ 39%]
+tests/unit/test_quality_rules.py::test_unknown_defect_type_and_bad_values PASSED [ 41%]
+tests/unit/test_quality_rules.py::test_all_errors_reported_together PASSED [ 43%]
+tests/unit/test_rolls_and_inspections.py::test_roll_code_format_and_sequence PASSED [ 45%]
+tests/unit/test_rolls_and_inspections.py::test_generated_codes_are_unique_in_sequence PASSED [ 47%]
+tests/unit/test_rolls_and_inspections.py::test_scanned_code_normalised_or_rejected PASSED [ 49%]
+tests/unit/test_rolls_and_inspections.py::test_valid_registration PASSED [ 50%]
+tests/unit/test_rolls_and_inspections.py::test_invalid_registration_rejected[article_no-] PASSED [ 52%]
+tests/unit/test_rolls_and_inspections.py::test_invalid_registration_rejected[article_no-   ] PASSED [ 54%]
+tests/unit/test_rolls_and_inspections.py::test_invalid_registration_rejected[lot_no-] PASSED [ 56%]
+tests/unit/test_rolls_and_inspections.py::test_invalid_registration_rejected[length_m-0] PASSED [ 58%]
+tests/unit/test_rolls_and_inspections.py::test_invalid_registration_rejected[length_m--5] PASSED [ 60%]
+tests/unit/test_rolls_and_inspections.py::test_invalid_registration_rejected[length_m-abc] PASSED [ 62%]
+tests/unit/test_rolls_and_inspections.py::test_invalid_registration_rejected[width_cm-0] PASSED [ 64%]
+tests/unit/test_rolls_and_inspections.py::test_invalid_registration_rejected[width_cm--1] PASSED [ 66%]
+tests/unit/test_rolls_and_inspections.py::test_invalid_registration_rejected[length_m-1.234] PASSED [ 68%]
+tests/unit/test_rolls_and_inspections.py::test_registration_has_no_extra_mandatory_fields PASSED [ 70%]
+tests/unit/test_rolls_and_inspections.py::test_can_inspect_registered PASSED [ 72%]
+tests/unit/test_rolls_and_inspections.py::test_can_inspect_incomplete_reinspection PASSED [ 74%]
+tests/unit/test_rolls_and_inspections.py::test_cannot_inspect[Inspected-Accepted] PASSED [ 76%]
+tests/unit/test_rolls_and_inspections.py::test_cannot_inspect[Inspected-Rejected] PASSED [ 78%]
+tests/unit/test_rolls_and_inspections.py::test_cannot_inspect[Inspected-NeedsReview] PASSED [ 80%]
+tests/unit/test_rolls_and_inspections.py::test_cannot_inspect[Inspected-None] PASSED [ 82%]
+tests/unit/test_rolls_and_inspections.py::test_cannot_inspect[InInspection-None] PASSED [ 84%]
+tests/unit/test_rolls_and_inspections.py::test_cannot_inspect[Stored-Accepted] PASSED [ 86%]
+tests/unit/test_rolls_and_inspections.py::test_cannot_inspect[Disposed-Rejected] PASSED [ 88%]
+tests/unit/test_rolls_and_inspections.py::test_prepare_allowed_when_free PASSED [ 90%]
+tests/unit/test_rolls_and_inspections.py::test_prepare_blocked_machine_busy PASSED [ 92%]
+tests/unit/test_rolls_and_inspections.py::test_prepare_blocked_roll_prepared_elsewhere PASSED [ 94%]
+tests/unit/test_rolls_and_inspections.py::test_prepare_reports_all_reasons PASSED [ 96%]
+tests/unit/test_rolls_and_inspections.py::test_only_ready_can_be_cancelled PASSED [ 98%]
+tests/unit/test_rolls_and_inspections.py::test_labels_keep_internal_values PASSED [100%]
+
+=========================== short test summary info ============================
+SKIPPED [1] tests/integration/conftest.py:12: could not import 'fastapi': No module named 'fastapi'
+======================== 51 passed, 1 skipped in 0.38s =========================

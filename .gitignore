@@ -4,13 +4,11 @@ ehthumbs.db
 Desktop.ini
 $RECYCLE.BIN/
 .DS_Store
-
 # Editor & IDE files
 .vscode/
 .idea/
 *.swp
 *.swo
-
 # Python cache
 __pycache__/
 *.py[cod]
@@ -18,12 +16,23 @@ __pycache__/
 .venv/
 env/
 venv/
-
 # Node / Web build artifacts
 node_modules/
 dist/
 .cache/
-
 # Local logs
 *.log
-
+.expo/
+android/
+ios/
+*.apk
+.pytest_cache/
+.env
+ai/data/raw/
+ai/data/splits/
+ai/reports/
+logs/
+build/
+DEV_ACCOUNTS.local.txt
+backend/.venv/
+*.tsbuildinfo

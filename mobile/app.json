@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "TexEye AI",
+    "slug": "texeye-ai",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#1A1D21",
+    "icon": "./assets/icon.png",
+    "splash": { "image": "./assets/splash-icon.png", "backgroundColor": "#1A1D21", "resizeMode": "contain" },
+    "android": {
+      "package": "pk.texeye.floor",
+      "permissions": ["android.permission.CAMERA"],
+      "adaptiveIcon": { "foregroundImage": "./assets/adaptive-icon.png", "backgroundColor": "#2E3136" }
+    },
+    "plugins": [
+      ["expo-splash-screen", { "image": "./assets/splash-icon.png", "imageWidth": 120, "backgroundColor": "#1A1D21" }],
+      ["expo-camera", { "cameraPermission": "TexEye AI uses the camera to scan the QR label of fabric rolls." , "recordAudioAndroid": false }],
+      "expo-secure-store",
+      "expo-font",
+      ["expo-build-properties", { "android": { "usesCleartextTraffic": true } }]
+    ],
+    "extra": {
+      "apiUrl": "http://192.168.18.12:8000"
+    }
+  }
+}
