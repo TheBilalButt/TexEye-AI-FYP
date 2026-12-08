@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import os
 import sys
+import threading
 from decimal import Decimal, InvalidOperation
 from http.cookies import SimpleCookie
 from pathlib import Path
@@ -56,6 +57,9 @@ def _client():
     return TestClient(create_app(), base_url="https://texeye.local")
 
 
+_LOCK = threading.Lock()
+
+
 class ApiError(Exception):
     def __init__(self, status, code, message, details=None):
         super().__init__(message)
@@ -69,9 +73,13 @@ def call(method: str, path: str, body=None, params=None, token: str | None = Non
     if tok:
         headers["Authorization"] = f"Bearer {tok}"
     try:
-        r = c.request(method, path, json=body, params=params, headers=headers)
-    finally:
-        c.cookies.clear()  # one shared client: never keep a cookie between users
+        with _LOCK:  # one shared in-process client: one request at a time, never keep a cookie between users
+            try:
+                r = c.request(method, path, json=body, params=params, headers=headers)
+            finally:
+                c.cookies.clear()
+    except Exception as e:  # noqa: BLE001
+        raise ApiError(500, "SERVER_ERROR", "Something went wrong on the server. Please try again.") from e
     if raw:
         return r
     try:
@@ -117,8 +125,13 @@ def sign_in_page():
         except ApiError as e:
             show_error(e)
             return
+        try:
+            me = call("GET", "/api/auth/me", token=token)
+        except ApiError as e:
+            show_error(e)
+            return
+        st.session_state.me = me
         st.session_state.token = token
-        st.session_state.me = call("GET", "/api/auth/me")
         st.rerun()
 
 
@@ -428,7 +441,9 @@ def main():
         st.caption('In Streamlit: Manage app → Settings → Secrets. Paste one line: TEXEYE_DATABASE_URL = "postgresql://…" '
                    "(with the quotes), then Save.")
         return
-    if "token" not in st.session_state:
+    if not st.session_state.get("token") or not st.session_state.get("me"):
+        for k in ("token", "me"):
+            st.session_state.pop(k, None)
         sign_in_page()
         return
     me = st.session_state.me
